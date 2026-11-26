@@ -51,7 +51,7 @@ export async function takeEmailSlot(env: Env, inboxId: string): Promise<boolean>
 export async function dispatchNotifications(
   inbox: Inbox,
   body: Record<string, unknown>,
-  executionCtx: ExecutionContext,
+  executionCtx: Pick<ExecutionContext, 'waitUntil'>,
   env: Env,
 ): Promise<void> {
   // Load all active channels for this inbox
